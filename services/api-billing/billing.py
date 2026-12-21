@@ -1,6 +1,3 @@
-# KRONOS ENTERPRISE v5.0 - PASO 12 - Billing - Sin docs, solo codigo
-# Corre: python3 services/api-billing/billing.py
-# Precios de tu check v5.0: Emision 2.00, Verificacion 0.50, Revocacion 2.00
 import json, pathlib, time
 LOG = pathlib.Path(__file__).parent / "invoices.jsonl"
 PRECIOS = {"emit": 2.00, "verify": 0.50, "revoke": 2.00}
@@ -16,13 +13,9 @@ def total_pendiente(cliente):
         return 0
     total = 0
     for line in open(LOG, encoding="utf-8"):
+        if not line.strip():
+            continue
         d = json.loads(line)
         if d["cliente"] == cliente and d["estado"] == "PENDIENTE_PAGO":
             total += d["monto_mxn"]
     return round(total, 2)
-if __name__ == "__main__":
-    print(cobrar("DEMO-MEZCAL", "emit", "KRMV-MD33-DEMO-006"))
-    print(cobrar("DEMO-MEZCAL", "verify", "KRMV-MD33-DEMO-006"))
-    print(cobrar("DEMO-MEZCAL", "verify", "KRMV-MD33-DEMO-002"))
-    print(f"Total pendiente DEMO-MEZCAL: {total_pendiente('DEMO-MEZCAL')} MXN")
-    print(f"Planes: {PLANES}")
