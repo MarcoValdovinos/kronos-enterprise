@@ -1,0 +1,9 @@
+.env
+node_modules/
+dist/
+out/
+cache/
+broadcast/
+__pycache__/
+*.pyc
+*.log

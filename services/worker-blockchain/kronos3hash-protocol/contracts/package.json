@@ -1,0 +1,9 @@
+{
+  "name": "@kronos3hash/contracts",
+  "version": "1.1.0",
+  "private": true,
+  "scripts": {
+    "build": "forge build",
+    "test": "forge test -vvv"
+  }
+}
