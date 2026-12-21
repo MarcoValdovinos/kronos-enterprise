@@ -285,3 +285,9 @@ FALTA DESDE 0 para ENTERPRISE v5.0:
  [x] Paso 4: Supabase - HECHO - Schema + 1 folio KRMV-MD33-001 VERIFIED - f531efb
 [ ] Paso 5: Dominio kronos2099.com
 [ ] Paso 6: Primer cliente real pagando 1 folio
+[~] Paso 5: Dominio kronos2099.com - PENDIENTE - Dejado pendiente por decision de Marco - Pages 404
+[x] Paso 6A: API Gateway - HECHO - api.py POST /emit + GET /verify + GET /health
+[x] Paso 6B: Folio DEMO 002 - HECHO - KRMV-MD33-DEMO-002 Mezcal Oaxaqueno
+[ ] Paso 6C: Primer cliente real pagando 1 folio - FALTA - Siguiente despues de SDK
+[ ] Paso 7: SDK Python kronos-sdk - FALTA - Siguiente
+[ ] Paso 8: Docs ARCHITECTURE + SECURITY + API - FALTA
