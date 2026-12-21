@@ -13,3 +13,4 @@ class KronosClient {
   verify(folio) { return this._req("GET", "/verify/" + encodeURIComponent(folio)); }
 }
 module.exports = { KronosClient };
+KronosClient.prototype.revoke = function(folio, motivo = "Revocado") { return this._req("POST", "/revoke", { folio, motivo }); };

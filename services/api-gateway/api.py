@@ -1,7 +1,3 @@
-# KRONOS ENTERPRISE v5.0 - PASO 6 - API Gateway - Sin HTML, sin MD, solo Python
-# POST /emit -> crea 1 folio
-# GET /verify/<folio> -> verifica 1 folio
-# Todo en SQLite local, mismo schema que Supabase
 import json, hashlib, sqlite3, pathlib, time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import urllib.parse
@@ -16,20 +12,32 @@ class H(BaseHTTPRequestHandler):
         self.send_response(code); self.send_header("Content-Type","application/json; charset=utf-8"); self.send_header("Content-Length", str(len(b))); self.end_headers()
         self.wfile.write(b)
     def do_POST(self):
+        n = int(self.headers.get("Content-Length",0))
+        datos = json.loads(self.rfile.read(n).decode() or "{}")
         if self.path == "/emit":
-            n = int(self.headers.get("Content-Length",0))
-            datos = json.loads(self.rfile.read(n).decode() or "{}")
-            folio = datos.get("folio", f"KRMV-MD33-{int(time.time())}")
-            contenido = datos.get("contenido", folio).encode()
-            h = hashlib.sha256(contenido).hexdigest()
+            folio = datos.get("folio")
+            if not folio:
+                self._json(400, {"estado":"INVALID","motivo":"Falta folio"}); return
+            h = hashlib.sha256(datos.get("contenido", folio).encode()).hexdigest()
             con = db()
             try:
                 con.execute("INSERT INTO folios_enterprise (id, folio, sha256, hash_prev, estacion) VALUES (?,?,?,?,?)", (folio, folio, h, "0"*64, "FABRICA"))
                 con.commit()
-                self._json(201, {"estado":"VERIFIED","folio":folio,"sha256":h,"nota":"1 folio = 1 identidad - KRMV-MD33"})
+                self._json(201, {"estado":"VERIFIED","folio":folio,"sha256":h})
             except Exception as e:
                 self._json(400, {"estado":"INVALID","motivo":str(e)})
             con.close()
+        elif self.path == "/revoke":
+            folio = datos.get("folio")
+            motivo = datos.get("motivo", "Revocado")
+            con = db()
+            cur = con.execute("UPDATE folios_enterprise SET estado='REVOKED' WHERE folio=?", (folio,))
+            con.commit()
+            con.close()
+            if cur.rowcount == 0:
+                self._json(404, {"estado":"INVALID","motivo":"Folio no existe"})
+            else:
+                self._json(200, {"estado":"REVOKED","folio":folio,"motivo":motivo})
         else:
             self._json(404, {"estado":"INVALID","motivo":"Ruta no existe"})
     def do_GET(self):
@@ -48,5 +56,5 @@ class H(BaseHTTPRequestHandler):
             self._json(404, {"estado":"INVALID","motivo":"Ruta no existe"})
     def log_message(self, *a): pass
 if __name__ == "__main__":
-    print("KRONOS API en http://127.0.0.1:8001 - POST /emit - GET /verify/<folio> - GET /health")
+    print("KRONOS API en http://127.0.0.1:8001 - POST /emit - POST /revoke - GET /verify/<folio>")
     HTTPServer(("0.0.0.0", 8001), H).serve_forever()

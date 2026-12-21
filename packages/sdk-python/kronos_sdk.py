@@ -17,3 +17,8 @@ class KronosClient:
         return self._req("POST", "/emit", {"folio": folio, "contenido": contenido})
     def verify(self, folio):
         return self._req("GET", f"/verify/{folio}")
+
+# Revoke - Se agrega sin tocar lo anterior
+def _revoke(self, folio, motivo="Revocado"):
+    return self._req("POST", "/revoke", {"folio": folio, "motivo": motivo})
+KronosClient.revoke = _revoke
