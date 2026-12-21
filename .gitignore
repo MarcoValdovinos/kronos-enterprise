@@ -9,3 +9,4 @@ CHECKLIST.txt.bak
 folios.db
 *.log.jsonl
 webhooks.log.jsonl
+*.jsonl
