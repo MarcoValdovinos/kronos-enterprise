@@ -1,0 +1,9 @@
+KRONOS ENTERPRISE SECURITY - [REAL]
+
+1. No subir .env, .pem, .key, folios.db a GitHub - .gitignore lo bloquea
+2. No subir tokens ghp_ completos - gh los tapa con ****
+3. Fail-closed: 1 fallo = INVALID en MD33, Gobernanza, Timestamp, API
+4. No confiar en servidor: SHA-256 se calcula en cliente / navegador
+5. OTS Bitcoin: Nadie puede cambiar fecha despues de 6 confirmaciones
+6. Gobernanza: Humano 51% tiene veto, IA 49% nunca veta a humano
+7. [COMPATIBLE CON NOM-151] no [CUMPLE NOM-151] - Constancia solo PSC acreditado

@@ -1,0 +1,11 @@
+KRONOS ENTERPRISE API - [REAL]
+
+Base: http://127.0.0.1:8001
+GET /health -> {"estado":"OK"}
+POST /emit - Body: {"folio":"KRMV-MD33-XXX","contenido":"..."} -> 201 {"estado":"VERIFIED","folio":...,"sha256":...}
+GET /verify/<folio> -> 200 {"estado":"VERIFIED",...} o 404 {"estado":"INVALID","motivo":"Folio no existe"}
+SDK Python:
+from kronos_sdk import KronosClient
+c = KronosClient("http://127.0.0.1:8001")
+c.emit("KRMV-MD33-001", "Mezcal Lote 1")
+c.verify("KRMV-MD33-001")
