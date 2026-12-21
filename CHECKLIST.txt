@@ -1,0 +1,287 @@
+
+KRONOS ENTERPRISE ECOSYSTEM v5.0 - CHECKLIST DESDE 0
+[VISION 2029] - NO ES REAL HOY
+Estado REAL hoy: KRMV-MD33 FASE 1-6 - 9 tests + OTS Bitcoin
+[x] = HECHO en KRMV-MD33  [ ] = FALTA desde 0  [~] = VISION
+Verificabilidad != verdad. Verifica que no cambio, no que sea verdad.
+
+
+KRONOS ENTERPRISE ECOSYSTEM v5.0
+|
++-- [ ] CODIGO (GitHub monorepo)
+|   +-- [x] krmv-md33 - Core real - 9 tests - HECHO
+|   +-- [x] kronos-enterprise - Monorepo nuevo - HECHO - Copiado core de krmv-md33
+|
++-- [ ] APIS (Vercel multi-region)
+|   +-- [ ] api.kronos2099.com - FALTA
+|   +-- [ ] us-east-1 Washington 60% - VISION
+|   +-- [ ] mx-central-1 CDMX 25% - VISION
+|   +-- [ ] eu-west-1 Dublin 15% - VISION
+|
++-- [ ] DATOS (Supabase enterprise)
+|   +-- [ ] Database: kronos_enterprise - FALTA
+|   +-- [ ] organizations - 200-500 clientes - VISION - Hoy: 0
+|   +-- [ ] users - 1,000-5,000 usuarios - VISION - Hoy: 0
+|   +-- [ ] api_keys - 500+ keys - VISION - Hoy: 0
+|   +-- [ ] folios_enterprise - 10M+ folios - VISION - Hoy: 5 eslabones
+|   +-- [ ] audit_log - 100M+ eventos - VISION - Hoy: 0
+|   +-- [ ] webhooks - 300+ endpoints - VISION
+|   +-- [ ] subscriptions - 500+ - VISION
+|   +-- [ ] invoices - 10,000+/ano - VISION
+|   +-- [ ] products - 500k+ - VISION
+|   +-- [ ] verifications - 50M+/ano - VISION
+|   +-- [ ] fraud_alerts - VISION
+|   +-- [ ] analytics_events - 500M+/mes - VISION
+|   +-- [ ] enterprise_nodes - Ciudad Digital - VISION
+|   |   +-- [ ] node_id
+|   |   +-- [ ] org_id
+|   |   +-- [ ] latitud/longitud
+|   |   +-- [ ] type: retail | factory | warehouse
+|   |   +-- [ ] status: active | inactive
+|   |   +-- [ ] connected_since
+|   +-- [ ] city_ledger - Registro inmutable - VISION
+|
++-- [ ] BORDE (Cloudflare WAF + DDoS)
+|   +-- [ ] Zona: kronos2099.com - FALTA - Hoy: github.io/krmv-md33
+|   +-- [ ] DNS 7 subdominios - FALTA
+|   +-- [ ] WAF OWASP Top 10 - FALTA
+|   +-- [ ] Rate Limiting /api/* 1000 req/min - FALTA
+|   +-- [ ] Rate Limiting /api/revoke 10 req/min - FALTA
+|   +-- [ ] Rate Limiting /api/emit 100 req/min - FALTA
+|   +-- [ ] DDoS Protection - FALTA
+|   +-- [ ] Bot Management - FALTA
+|   +-- [ ] SSL/TLS Full Strict + HSTS - FALTA
+|   +-- [ ] Turnstile CAPTCHA - FALTA
+|   +-- [ ] Workers Edge - FALTA
+|
++-- [ ] OBSERVABILIDAD (Sentry + PostHog + Logflare)
+|   +-- [ ] Sentry Errores - FALTA
+|   +-- [ ] PostHog Analytics - FALTA
+|   +-- [ ] Logflare Logs 100M/mes - FALTA
+|   +-- [ ] UptimeRobot cada 30s - FALTA
+|   +-- [ ] Grafana Cloud - FALTA
+|   +-- [ ] PagerDuty on-call - FALTA
+|   +-- [ ] SLA Uptime 99.95% - VISION - Hoy: sin medir
+|   +-- [ ] Latencia p95 <200ms - VISION
+|   +-- [ ] Error rate <0.1% - VISION
+|   +-- [ ] Folios/hr 10,000 - VISION
+|   +-- [ ] Verificaciones/dia 500,000 - VISION
+|
++-- [~] BLOCKCHAIN (Polygon + Base + Ethereum)
+|   +-- [x] Bitcoin OTS - krmv_md33.py.ots - HECHO - Hash ed310f4d
+|   +-- [ ] Polygon PoS 0.002/tx - FALTA - VISION
+|   +-- [ ] Ethereum Mainnet Merkle root diario - FALTA - VISION
+|   +-- [ ] Base - FALTA
+|   +-- [ ] Flujo: 1 Folio en Supabase - FALTA
+|   +-- [ ] Flujo: 2 Worker ancla Polygon - FALTA
+|   +-- [ ] Flujo: 3 Merkle root 24h a Ethereum - FALTA
+|   +-- [ ] Flujo: 4 Cliente recibe Hash + Tx Polygon + Tx Ethereum - FALTA
+|   +-- [ ] KronosRegistry.sol - FALTA
+|   +-- [ ] KronosRevocation.sol - FALTA
+|   +-- [ ] KronosPayment.sol USDC - FALTA
+|   +-- [ ] KronosDAO.sol Fase 5 - FALTA
+|
++-- [ ] IA (Vision por computadora + OCR)
+|   +-- [ ] YOLOv8 Deteccion falsificacion sellos - FALTA - 0 imagenes
+|   +-- [ ] OCR folios Tesseract + GPT-4V - FALTA
+|   +-- [ ] Comparacion piezas embeddings - FALTA
+|   +-- [ ] Prediccion pirateria scikit-learn - FALTA
+|   +-- [ ] Anomalias Isolation Forest - FALTA
+|   +-- [ ] Chatbot RAG docs KRONOS - FALTA
+|   +-- [ ] GPU NVIDIA Inception - FALTA
+|   +-- [ ] Serving Modal / Replicate - FALTA
+|   +-- [ ] Datos 100M+ imagenes - FALTA - Hoy: 0
+|
++-- [ ] EQUIPO (5-10 personas)
+|   +-- [x] CEO Marco Antonio Rojas Valdovinos - HECHO - Tu
+|   +-- [ ] CTO Co-founder 15-20% - FALTA
+|   +-- [ ] Head of Sales - FALTA
+|   +-- [ ] Full Stack Developer - FALTA
+|   +-- [ ] Blockchain Developer - FALTA
+|   +-- [ ] AI/ML Engineer - FALTA
+|   +-- [ ] DevOps Engineer - FALTA
+|   +-- [ ] QA Engineer - FALTA
+|   +-- [ ] Customer Success 1-2 - FALTA
+|   +-- [ ] Legal outsourced - FALTA
+|   +-- [ ] Marketing 1 + freelance - FALTA
+|
++-- [ ] LEGAL (S.A.S. + IMPI + INDAUTOR)
+|   +-- [ ] KRONOS TECHNOLOGIES S.A.S. de C.V. - FALTA
+|   +-- [ ] RFC registrado - FALTA
+|   +-- [ ] Facturacion SAT RESICO / Persona Moral - FALTA
+|   +-- [ ] Opinion cumplimiento positiva - FALTA
+|   +-- [ ] Capital social $50,000 MXN - FALTA
+|   +-- [ ] Marca KRONOS PROTOCOL IMPI clases 9,42 - FALTA
+|   +-- [ ] Marca LEGADO 2099 IMPI clase 9 - FALTA
+|   +-- [ ] Registro plataforma INDAUTOR art.32 - FALTA
+|   +-- [ ] Safe Creative 3 registros - FALTA - Hoy: 0 verificados
+|   +-- [ ] Marca internacional WIPO - FUTURO
+|   +-- [ ] Copyright Library of Congress US - FUTURO
+|   +-- [ ] GDPR LATAM + UE - FALTA
+|   +-- [ ] LFPDPDP Mexico - FALTA
+|   +-- [ ] SOC 2 Type I roadmap 12 meses - FALTA
+|   +-- [ ] ISO 27001 roadmap 24 meses - FALTA
+|   +-- [ ] NIST Cybersecurity baseline - FALTA
+|   +-- [ ] NDA estandar - FALTA
+|   +-- [ ] MSA - FALTA
+|   +-- [ ] SLA 99.95% - FALTA
+|   +-- [ ] DPA - FALTA
+|   +-- [ ] BAA si aplica - FALTA
+|
++-- [ ] FINANZAS (Stripe + SAT + Facturacion)
+|   +-- [ ] Stripe internacional - FALTA
+|   +-- [ ] Mercado Pago LATAM - FALTA
+|   +-- [ ] Facturacion SAT - FALTA
+|   +-- [ ] Contabilidad Contpaqi - FALTA
+|   +-- [ ] CFO externo fase 3 - FALTA
+|
+
+kronos-enterprise/ - ESTRUCTURA DESDE 0
+
+kronos-enterprise/
+|
++-- apps/
+|   +-- [ ] web-landing/ -> www.kronos2099.com - FALTA
+|   +-- [ ] web-dashboard/ -> app.kronos2099.com - FALTA
+|   +-- [ ] web-admin/ -> admin.kronos2099.com - FALTA
+|   +-- [x] web-verify/ -> verify.kronos2099.com - [x] HECHO en krmv-md33/web + app.py
+|   +-- [ ] web-docs/ -> docs.kronos2099.com - FALTA
+|   +-- [ ] web-status/ -> status.kronos2099.com - FALTA
+|   +-- [ ] mobile-app/ -> iOS + Android React Native - FALTA - Hoy: PWA
+|
++-- packages/
+|   +-- [x] core-kronos/ -> Logica folios y hashes - HECHO en krmv-md33
+|   +-- [ ] sdk-js/ -> @kronos/sdk npm - FALTA
+|   +-- [ ] sdk-python/ -> kronos-sdk PyPI - FALTA
+|   +-- [ ] sdk-php/ -> kronos/kronos packagist - FALTA
+|   +-- [ ] ui/ -> Componentes - FALTA
+|   +-- [ ] blockchain/ -> Smart contracts Solidity - FALTA
+|
++-- services/
+|   +-- [ ] api-gateway/ -> api.kronos2099.com - FALTA
+|   +-- [ ] api-webhooks/ - FALTA
+|   +-- [ ] api-billing/ -> Stripe + Mercado Pago - FALTA
+|   +-- [ ] api-ai/ -> Deteccion fraude - FALTA
+|   +-- [ ] api-ocr/ -> Lector folios fotos - FALTA
+|   +-- [x] worker-blockchain/ -> Anclaje - HECHO Bitcoin OTS - FALTA Polygon
+|   +-- [ ] worker-notifications/ -> Email + SMS + WhatsApp - FALTA
+|
++-- infra/
+|   +-- [ ] supabase/ migrations/ functions/ policies/ - FALTA
+|   +-- [ ] vercel/ - FALTA
+|   +-- [ ] cloudflare/ - FALTA
+|   +-- [ ] docker/ - FALTA
+|   +-- [ ] terraform/ - FALTA
+|
++-- docs/
+|   +-- [ ] ARCHITECTURE - FALTA
+|   +-- [ ] SECURITY - FALTA
+|   +-- [ ] SLA - FALTA
+|   +-- [ ] COMPLIANCE GDPR SOC2 ISO 27001 - FALTA
+|   +-- [ ] API OpenAPI 3.0 - FALTA
+|   +-- [ ] PLAYBOOKS Runbooks - FALTA
+|   +-- [ ] AUDITS Certificaciones - FALTA
+|
++-- tests/
+|   +-- [x] unit - 9 tests - HECHO en krmv-md33
+|   +-- [ ] e2e Playwright - FALTA
+|   +-- [ ] load k6 1000 usuarios - FALTA
+|   +-- [ ] security OWASP ZAP - FALTA
+|
++-- .github/
+|   +-- [x] workflows CI/CD - HECHO en krmv-md33
+|   +-- [ ] CODEOWNERS - FALTA
+|   +-- [ ] SECURITY - FALTA
+|
+
+DOMINIOS - DESDE 0
+
+[ ] www.kronos2099.com -> Landing - FALTA
+[ ] app.kronos2099.com -> Dashboard login + MFA - FALTA
+[x] verify - HECHO en krmv-md33 - Falta dominio kronos2099
+[ ] api.kronos2099.com -> REST + GraphQL - FALTA
+[ ] docs.kronos2099.com - FALTA
+[ ] status.kronos2099.com - FALTA
+[ ] admin.kronos2099.com - Solo founders - FALTA
+
+STORAGE - DESDE 0
+
+[ ] certificados-pdf/ 10M+ PDFs - VISION - Hoy: 0
+[ ] fotos-piezas/ 100M+ imagenes - VISION - Hoy: 0
+[ ] audit-evidence/ Reportes firmados - VISION
+[ ] backups/ Snapshots diarios cifrados - FALTA
+
+MODELO DE NEGOCIO - 4 LINEAS - [VISION] NO ES INGRESO REAL HOY
+
+[ ] 1. SaaS Mensual
+|   +-- [ ] Starter 5,000 MXN/mes 1,000 folios - VISION
+|   +-- [ ] Enterprise 25,000 MXN/mes 10,000 folios - VISION
+[ ] 2. API Usage
+|   +-- [ ] Verificacion 0.50 MXN - VISION
+|   +-- [ ] Emision 2.00 MXN - VISION
+|   +-- [ ] Revocacion 2.00 MXN - VISION
+[ ] 3. Enterprise Contracts OEMs
+|   +-- [ ] Setup 600,000 MXN/ano - VISION
+|   +-- [ ] Success fee 5% ahorro pirateria - VISION
+[ ] 4. Licenciamiento Protocolo
+|   +-- [ ] Distribuidor regional 850,000 MXN/ano - VISION
+
+PROYECCION ANO 1-3 - [VISION]
+Ano 1 (2026-2027): Clientes 40 - MRR 1,800,000 MXN - Equipo 3 - FALTA
+Ano 2 (2027-2028): Clientes 200 - MRR 10,200,000 MXN - Equipo 8 - FALTA
+Ano 3 (2028-2029): Clientes 600 - MRR 33,600,000 MXN - Equipo 20 + CDMX + Madrid - FALTA
+
+CIUDAD DIGITAL 2099 - [VISION]
+
+[ ] NODOS 500+ empresas - VISION
+|   +-- [ ] Fabricas Mercedes BMW Tesla - VISION - Hoy: 0
+|   +-- [ ] Distribuidores 500+ - VISION
+|   +-- [ ] Talleres 2,000+ - VISION
+|   +-- [ ] Retail premium 1,000+ - VISION
+|   +-- [ ] Aduanas / Puertos 30+ - VISION
+[ ] COBERTURA Mexico Fase 1-2 - FALTA
+[ ] COBERTURA LATAM Colombia Chile Argentina Fase 3 - FALTA
+[ ] COBERTURA USA Texas California Fase 3 - FALTA
+[ ] COBERTURA Europa Espana Alemania Fase 4 - FALTA
+[x] PROTOCOLO 1 folio = 1 identidad - HECHO en KRMV-MD33
+[ ] 500M+ folios - VISION
+[ ] 1B+ verificaciones/ano - VISION
+[ ] APLICACIONES Autopartes Farmaceutica Lujo Documentos Alimentos Vinos Arte - VISION
+[ ] INNOVACIONES FASE 5 IA foto AR SAP Oracle Salesforce DAO - VISION
+[ ] IMPACTO $500M USD pirateria prevenida - VISION
+[ ] IMPACTO 5,000 empleos - VISION
+[ ] IMPACTO 1M+ consumidores - VISION
+[ ] LERMA MEXICO HUB MUNDIAL - VISION
+
+DASHBOARD 18 OCT 2026 07:00 AM - [SIMULATION] NO ES REAL HOY
+
+[~] INGRESOS HOY: $47,500 MXN - SIMULATION
+[~] FOLIOS HOY: 12,340 - SIMULATION
+[~] VERIFICACIONES HOY: 892,451 - SIMULATION
+[~] REVOCACIONES HOY: 43 - SIMULATION
+[~] CLIENTES ACTIVOS: 487 - SIMULATION - Hoy: 0
+[~] UPTIME: 99.98% - SIMULATION
+[~] PAISES: 18 - SIMULATION
+[~] ALERTAS: 2 fraude auto-bloqueado - SIMULATION
+[~] Nuevo cliente BMW Mexico firmado hoy - SIMULATION
+[~] 15 nuevos clientes Pro esta semana - SIMULATION
+[ ] DASHBOARD REAL con datos reales - FALTA DESDE 0
+
+RESUMEN DESDE 0
+
+HECHO en KRMV-MD33 (no se borra):
+[x] MD33 33 puntos - 4 tests
+[x] Gobernanza 51/49 - 3 tests
+[x] Timestamp RFC 3161 - 2 tests
+[x] OTS Bitcoin - .ots 980 bytes - Hash ed310f4d
+[x] Web PWA + app.py sin HTML
+[x] CI GitHub Actions
+[x] Repo krmv-md33 en GitHub
+
+FALTA DESDE 0 para ENTERPRISE v5.0:
+[x] Paso 1: Crear repo kronos-enterprise - HECHO 20 Dic 2026 y copiar core de krmv-md33
+[x] Paso 2: Pagina sin HTML - app.py - HECHO - Creado en krmv-md33 y copiado a enterprise
+[x] Paso 3: GitHub Pages - HECHO - Repo creado + push OK 20 Dic 2026
+[ ] Paso 4: Supabase - Primera tabla folios_enterprise
+[ ] Paso 5: Dominio kronos2099.com
+[ ] Paso 6: Primer cliente real pagando 1 folio
