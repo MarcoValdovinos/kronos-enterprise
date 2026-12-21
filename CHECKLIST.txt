@@ -289,5 +289,8 @@ FALTA DESDE 0 para ENTERPRISE v5.0:
 [x] Paso 6A: API Gateway - HECHO - api.py POST /emit + GET /verify + GET /health
 [x] Paso 6B: Folio DEMO 002 - HECHO - KRMV-MD33-DEMO-002 Mezcal Oaxaqueno
 [ ] Paso 6C: Primer cliente real pagando 1 folio - FALTA - Siguiente despues de SDK
-[ ] Paso 7: SDK Python kronos-sdk - FALTA - Siguiente
+[x] Paso 7: SDK Python kronos-sdk - HECHO - KronosClient emit + verify
 [ ] Paso 8: Docs ARCHITECTURE + SECURITY + API - FALTA
+[ ] Paso 8: Docs ARCHITECTURE + SECURITY + API - FALTA - Siguiente en .txt sin MD
+[ ] Paso 9: Tests e2e API - FALTA
+[ ] Paso 6C: Primer cliente real pagando 1 folio - FALTA
