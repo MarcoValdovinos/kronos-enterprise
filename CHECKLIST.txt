@@ -281,7 +281,7 @@ HECHO en KRMV-MD33 (no se borra):
 FALTA DESDE 0 para ENTERPRISE v5.0:
 [x] Paso 1: Crear repo kronos-enterprise - HECHO 20 Dic 2026 y copiar core de krmv-md33
 [x] Paso 2: Pagina sin HTML - app.py - HECHO - Creado en krmv-md33 y copiado a enterprise
-[x] Paso 3: GitHub Pages - HECHO - Repo creado + push OK 20 Dic 2026
+[x] Paso 3: GitHub Pages - HECHO - Push real 20 Dic 2026 - 8102b8a - 14 files
 [ ] Paso 4: Supabase - Primera tabla folios_enterprise
 [ ] Paso 5: Dominio kronos2099.com
 [ ] Paso 6: Primer cliente real pagando 1 folio
