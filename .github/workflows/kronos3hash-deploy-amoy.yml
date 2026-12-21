@@ -1,10 +1,9 @@
-name: contracts-ci
-on: [push, pull_request]
+name: kronos3hash-deploy-amoy
+on: workflow_dispatch
 jobs:
-  test:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: foundry-rs/foundry-toolchain@v1
-      - run: forge test -vvv
-        working-directory: contracts
+      - run: echo "limon: definir deploy verificado"

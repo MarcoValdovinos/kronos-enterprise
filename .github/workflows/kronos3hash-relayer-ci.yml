@@ -1,0 +1,17 @@
+name: kronos3hash-relayer-ci
+on:
+  push:
+    paths: ["services/worker-blockchain/kronos3hash-protocol/relayer/**", "services/worker-blockchain/kronos3hash-protocol/sdk/ts/**", ".github/workflows/kronos3hash-relayer-ci.yml"]
+  pull_request:
+    paths: ["services/worker-blockchain/kronos3hash-protocol/relayer/**", "services/worker-blockchain/kronos3hash-protocol/sdk/ts/**", ".github/workflows/kronos3hash-relayer-ci.yml"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npx -y -p typescript tsc -p relayer/tsconfig.json --noEmit
+        working-directory: services/worker-blockchain/kronos3hash-protocol
+      - run: npx -y -p typescript tsc -p sdk/ts/tsconfig.json --noEmit
+        working-directory: services/worker-blockchain/kronos3hash-protocol

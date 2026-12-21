@@ -1,0 +1,14 @@
+name: kronos3hash-contracts-ci
+on:
+  push:
+    paths: ["services/worker-blockchain/kronos3hash-protocol/contracts/**", ".github/workflows/kronos3hash-contracts-ci.yml"]
+  pull_request:
+    paths: ["services/worker-blockchain/kronos3hash-protocol/contracts/**", ".github/workflows/kronos3hash-contracts-ci.yml"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+      - run: forge test -vvv
+        working-directory: services/worker-blockchain/kronos3hash-protocol/contracts
