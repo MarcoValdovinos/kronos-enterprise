@@ -7,3 +7,5 @@ __pycache__/
 CHECKLIST.txt.bak
 *.db
 folios.db
+*.log.jsonl
+webhooks.log.jsonl
